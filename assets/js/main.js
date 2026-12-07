@@ -194,9 +194,11 @@ $$('a[href^="https://wa.me/"]').forEach(a => {
 {
   const tab = $('#att-open'), att = $('#att'), af = $('#att-form');
   let lastFocus = null;
-  const showTab = () => tab.classList.toggle('is-on', scrollY > innerHeight * .5 || att.classList.contains('is-open'));
+  /* no celular o botão só aparece junto com a barra de baixo, para não cobrir textos da página */
+  const phone = matchMedia('(max-width:600px)');
+  const showTab = () => tab.classList.toggle('is-on', scrollY > innerHeight * (phone.matches ? .6 : .5) || att.classList.contains('is-open'));
   addEventListener('scroll', showTab, {passive:true}); setTimeout(showTab, 1500);
-  setTimeout(() => tab.classList.add('is-on'), 6000);
+  setTimeout(() => { if (!phone.matches) tab.classList.add('is-on'); }, 6000);
   setTimeout(() => { tab.classList.add('is-hint'); setTimeout(() => tab.classList.remove('is-hint'), 5000); }, 9000);
   const open = () => { lastFocus = document.activeElement; att.hidden = false; document.body.classList.add('att-lock'); requestAnimationFrame(() => requestAnimationFrame(() => att.classList.add('is-open'))); tab.setAttribute('aria-expanded', 'true'); setTimeout(() => af.elements.nome.focus(), 350); };
   const close = () => { att.classList.remove('is-open'); document.body.classList.remove('att-lock'); tab.setAttribute('aria-expanded', 'false'); setTimeout(() => { att.hidden = true; }, 450); if (lastFocus) lastFocus.focus(); };
